@@ -267,3 +267,12 @@ pnpm run build     # fordítás
 ### Licenc
 
 MIT © opencue
+
+## Star History
+
+<a href="https://github.com/opencue/medusa-szamlazz.hu/stargazers">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-szamlazz.hu&amp;type=Date&amp;theme=dark">
+    <img alt="GitHub Star History for opencue/medusa-szamlazz.hu" src="https://api.star-history.com/svg?repos=opencue/medusa-szamlazz.hu&amp;type=Date">
+  </picture>
+</a>
