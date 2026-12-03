@@ -270,7 +270,7 @@ MIT © opencue
 
 ## Star History
 
-<a href="https://github.com/opencue/medusa-szamlazz.hu/stargazers">
+<a href="https://www.star-history.com/?repos=opencue%2Fmedusa-szamlazz.hu&amp;type=date">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="https://api.star-history.com/svg?repos=opencue/medusa-szamlazz.hu&amp;type=Date&amp;theme=dark">
     <img alt="GitHub Star History for opencue/medusa-szamlazz.hu" src="https://api.star-history.com/svg?repos=opencue/medusa-szamlazz.hu&amp;type=Date">
