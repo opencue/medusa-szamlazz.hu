@@ -8,11 +8,6 @@
  *
  * export default defineConfig({
  *   plugins: ["medusa-szamlazz"],
- *   modules: {
- *     szamlazzDocument: {
- *       resolve: "medusa-szamlazz/modules/szamlazz-document",
- *     },
- *   },
  * })
  * ```
  *
@@ -31,8 +26,8 @@
  */
 
 // Re-export the public API so consumers can use typed helpers.
-export { getSzamlazzConfig, szamlazzIssuanceBlock, ZERO_VAT_KEYS, DEFAULT_PAYMENT_METHOD_MAP } from "./lib/szamlazz"
-export type { SzamlazzConfig, SzamlazzKind, SzamlazzOrder } from "./lib/szamlazz"
+export { getSzamlazzConfig, szamlazzIssuanceBlock, ZERO_VAT_KEYS, DEFAULT_PAYMENT_METHOD_MAP } from "./lib/szamlazz.js"
+export type { SzamlazzConfig, SzamlazzKind, SzamlazzOrder } from "./lib/szamlazz.js"
 export {
   SzamlazzOrderError,
   issueSzamlazzInvoice,
@@ -40,6 +35,6 @@ export {
   getSzamlazzStatus,
   reconcileSzamlazzDocument,
   findSzamlazzOrderForPayment,
-} from "./lib/szamlazz-order"
-export type { SzamlazzDocument } from "./lib/szamlazz-order"
-export { SZAMLAZZ_DOCUMENT_MODULE } from "./modules/szamlazz-document"
+} from "./lib/szamlazz-order.js"
+export type { SzamlazzDocument } from "./lib/szamlazz-order.js"
+export { SZAMLAZZ_DOCUMENT_MODULE } from "./modules/szamlazz-document/index.js"

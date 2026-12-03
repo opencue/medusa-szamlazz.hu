@@ -7,10 +7,10 @@ when an order is paid. All documents are HUF-only. Supports the K.AFA Hungarian
 margin scheme and other zero-VAT codes.
 
 > **Warning — real fiscal documents**  
-> Every call to the live Számlázz.hu API creates a document that is reported to
-> the Hungarian NAV (tax authority). **Never call the live API in tests or staging.**
-> Use the mock / staging agent key provided by Számlázz.hu, or mock the HTTP client
-> entirely (see the unit tests in `src/lib/__tests__/`).
+> Issuing a document against a live account can create a real fiscal document.
+> In tests, mock the HTTP client (see `src/lib/__tests__/`). Do not supply a live
+> agent key in staging. Set `SZAMLAZZ_ENABLED=false` to block manual issuance as well
+> as automatic issuance; `SZAMLAZZ_AUTO_ISSUE=false` only disables automation.
 
 ---
 
@@ -38,29 +38,39 @@ margin scheme and other zero-VAT codes.
 
 ## Installation
 
+The `medusa-szamlazz` package is not published to the public npm registry. Build it from this repository and install the generated tarball.
+Use Node.js 22 and pnpm 10 for the build.
+
 ```bash
-pnpm add medusa-szamlazz
+# Outside your Medusa project
+git clone https://github.com/opencue/medusa-szamlazz.hu.git
+cd medusa-szamlazz.hu
+pnpm install --frozen-lockfile
+pnpm run build
+npm pack --ignore-scripts
+
+# In your Medusa backend; copy the tarball to vendor/ first
+pnpm add ./vendor/medusa-szamlazz-0.1.0.tgz
 ```
 
-### 1. Register the module in `medusa-config.ts`
+If the version changes, use the filename printed by `npm pack`. Make the tarball available under `vendor/` before your CI installs dependencies, or publish the package to your own registry instead.
+
+### 1. Register the plugin in `medusa-config.ts`
 
 ```ts
 import { defineConfig } from "@medusajs/framework/utils"
 
 export default defineConfig({
   plugins: ["medusa-szamlazz"],
-  modules: {
-    szamlazzDocument: {
-      resolve: "medusa-szamlazz/modules/szamlazz-document",
-    },
-  },
 })
 ```
+
+The plugin registers the document module, subscriber, admin routes, and widget.
+Do not register the document module a second time.
 
 ### 2. Run migrations
 
 ```bash
-npx medusa db:generate szamlazzDocument
 npx medusa db:migrate
 ```
 
@@ -222,12 +232,10 @@ Számlázz.hu rendszerben. A dokumentumok kizárólag HUF-ban állíthatók ki.
 
 ### Telepítés
 
-```bash
-pnpm add medusa-szamlazz
-```
+Kövesse a [forrásból telepítés lépéseit](#installation), majd a létrehozott `.tgz` fájlt telepítse a Medusa backendbe.
 
-Regisztrálja a modult a `medusa-config.ts`-ben (lásd az angol szakaszt), futtassa a
-migrációkat, majd állítsa be a környezeti változókat.
+Adja hozzá a plugint a `medusa-config.ts`-hez, futtassa a meglévő migrációt, majd
+állítsa be a környezeti változókat. A dokumentummodult nem kell külön regisztrálni.
 
 ### Legfontosabb környezeti változók
 

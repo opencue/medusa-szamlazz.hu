@@ -6,11 +6,11 @@ import type {
 import {
   getSzamlazzConfig,
   szamlazzIssuanceBlock,
-} from "../../../../../../lib/szamlazz"
+} from "../../../../../../lib/szamlazz.js"
 import {
   getSzamlazzStatus,
   SzamlazzOrderError,
-} from "../../../../../../lib/szamlazz-order"
+} from "../../../../../../lib/szamlazz-order.js"
 
 /** GET /admin/szamlazz/orders/:order_id/status — document state for the admin widget */
 export async function GET(req: AuthenticatedMedusaRequest, res: MedusaResponse) {

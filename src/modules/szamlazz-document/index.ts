@@ -1,6 +1,6 @@
 import { Module } from "@medusajs/framework/utils"
 
-import SzamlazzDocumentModuleService from "./service"
+import SzamlazzDocumentModuleService from "./service.js"
 
 export const SZAMLAZZ_DOCUMENT_MODULE = "szamlazzDocument"
 
