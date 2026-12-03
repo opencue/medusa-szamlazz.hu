@@ -4,11 +4,11 @@ import type {
 } from "@medusajs/framework/http"
 import { z } from "@medusajs/framework/zod"
 
-import { getSzamlazzConfig } from "../../../../../../lib/szamlazz"
+import { getSzamlazzConfig } from "../../../../../../lib/szamlazz.js"
 import {
   reconcileSzamlazzDocument,
   SzamlazzOrderError,
-} from "../../../../../../lib/szamlazz-order"
+} from "../../../../../../lib/szamlazz-order.js"
 
 const kind = z.enum(["invoice", "proforma", "storno"]).default("invoice")
 

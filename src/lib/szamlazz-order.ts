@@ -15,9 +15,9 @@ import type {
 import { ContainerRegistrationKeys, Modules } from "@medusajs/framework/utils"
 import { createStep, createWorkflow } from "@medusajs/framework/workflows-sdk"
 
-import { SZAMLAZZ_DOCUMENT_MODULE } from "../modules/szamlazz-document"
-import type SzamlazzDocumentModuleService from "../modules/szamlazz-document/service"
-import type { SzamlazzDocumentState } from "../modules/szamlazz-document/service"
+import { SZAMLAZZ_DOCUMENT_MODULE } from "../modules/szamlazz-document/index.js"
+import type SzamlazzDocumentModuleService from "../modules/szamlazz-document/service.js"
+import type { SzamlazzDocumentState } from "../modules/szamlazz-document/service.js"
 import {
   buildSzamlazzInvoiceXml,
   buildSzamlazzStornoXml,
@@ -30,7 +30,7 @@ import {
   type SzamlazzConfig,
   type SzamlazzKind,
   type SzamlazzOrder,
-} from "./szamlazz"
+} from "./szamlazz.js"
 
 type Collection = Pick<PaymentCollectionDTO, "captured_amount" | "payments">
 type InvoiceOrder = SzamlazzOrder &

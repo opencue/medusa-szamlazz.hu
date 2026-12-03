@@ -2,7 +2,7 @@ import type { EntityManager } from "@medusajs/framework/mikro-orm/postgresql"
 import type { Context } from "@medusajs/framework/types"
 import { InjectManager, MedusaContext, MedusaService } from "@medusajs/framework/utils"
 
-import SzamlazzDocument from "./models/szamlazz-document"
+import SzamlazzDocument from "./models/szamlazz-document.js"
 
 export type SzamlazzDocumentState = {
   order_id: string

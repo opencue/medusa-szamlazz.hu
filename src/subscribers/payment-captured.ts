@@ -1,10 +1,10 @@
 import type { SubscriberArgs, SubscriberConfig } from "@medusajs/framework"
 
-import { getSzamlazzConfig } from "../lib/szamlazz"
+import { getSzamlazzConfig } from "../lib/szamlazz.js"
 import {
   findSzamlazzOrderForPayment,
   issueSzamlazzInvoice,
-} from "../lib/szamlazz-order"
+} from "../lib/szamlazz-order.js"
 
 /**
  * Automatically issue a Számlázz.hu invoice when a payment is captured

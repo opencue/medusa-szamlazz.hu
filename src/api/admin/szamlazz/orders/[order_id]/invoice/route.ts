@@ -9,12 +9,12 @@ import { z } from "@medusajs/framework/zod"
 import {
   downloadSzamlazzPdf,
   getSzamlazzConfig,
-} from "../../../../../../lib/szamlazz"
+} from "../../../../../../lib/szamlazz.js"
 import {
   getOrderSzamlazzInvoice,
   issueSzamlazzInvoice,
   SzamlazzOrderError,
-} from "../../../../../../lib/szamlazz-order"
+} from "../../../../../../lib/szamlazz-order.js"
 
 const issuance = z.object({
   kind: z.literal("proforma").optional(),

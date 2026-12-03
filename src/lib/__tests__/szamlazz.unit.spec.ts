@@ -7,12 +7,12 @@
  */
 import { ContainerRegistrationKeys, createMedusaContainer, Modules } from "@medusajs/framework/utils"
 
-import { POST as postInvoice } from "../../api/admin/szamlazz/orders/[order_id]/invoice/route"
-import { POST as postReconciliation } from "../../api/admin/szamlazz/orders/[order_id]/reconcile/route"
-import { GET as getStatus } from "../../api/admin/szamlazz/orders/[order_id]/status/route"
-import { SZAMLAZZ_DOCUMENT_MODULE } from "../../modules/szamlazz-document"
-import type { SzamlazzDocumentState } from "../../modules/szamlazz-document/service"
-import autoIssue from "../../subscribers/payment-captured"
+import { POST as postInvoice } from "../../api/admin/szamlazz/orders/[order_id]/invoice/route.js"
+import { POST as postReconciliation } from "../../api/admin/szamlazz/orders/[order_id]/reconcile/route.js"
+import { GET as getStatus } from "../../api/admin/szamlazz/orders/[order_id]/status/route.js"
+import { SZAMLAZZ_DOCUMENT_MODULE } from "../../modules/szamlazz-document/index.js"
+import type { SzamlazzDocumentState } from "../../modules/szamlazz-document/service.js"
+import autoIssue from "../../subscribers/payment-captured.js"
 import {
   buildSzamlazzInvoiceXml,
   buildSzamlazzStornoXml,
@@ -22,12 +22,12 @@ import {
   SzamlazzRejection,
   ZERO_VAT_KEYS,
   type SzamlazzOrder,
-} from "../szamlazz"
+} from "../szamlazz.js"
 import {
   getOrderSzamlazzInvoice,
   issueSzamlazzInvoice,
   reverseSzamlazzInvoice,
-} from "../szamlazz-order"
+} from "../szamlazz-order.js"
 
 // ── Test fixtures ─────────────────────────────────────────────────────────────
 

@@ -3,11 +3,11 @@ import type {
   MedusaResponse,
 } from "@medusajs/framework/http"
 
-import { getSzamlazzConfig } from "../../../../../../lib/szamlazz"
+import { getSzamlazzConfig } from "../../../../../../lib/szamlazz.js"
 import {
   reverseSzamlazzInvoice,
   SzamlazzOrderError,
-} from "../../../../../../lib/szamlazz-order"
+} from "../../../../../../lib/szamlazz-order.js"
 
 /** POST /admin/szamlazz/orders/:order_id/storno — issue a storno (cancellation) */
 export async function POST(
